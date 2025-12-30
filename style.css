@@ -21,25 +21,31 @@ body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow: hidden;
 }
 
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
+/* Main Grid Layout - Split Screen */
+.main-grid {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    height: 100vh;
+    width: 100vw;
+    gap: 0;
 }
 
-header {
-    min-height: 100vh;
+/* Left Side - Profile */
+.profile-section {
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 2rem;
     position: relative;
     overflow: hidden;
 }
 
-header::before {
+.profile-section::before {
     content: '';
     position: absolute;
     top: 0;
@@ -47,31 +53,30 @@ header::before {
     right: 0;
     bottom: 0;
     background:
-        linear-gradient(90deg, var(--bg-primary) 1px, transparent 1px),
-        linear-gradient(var(--bg-primary) 1px, transparent 1px);
-    background-size: 50px 50px;
+        linear-gradient(90deg, var(--bg-secondary) 1px, transparent 1px),
+        linear-gradient(var(--bg-secondary) 1px, transparent 1px);
+    background-size: 30px 30px;
     opacity: 0.1;
     animation: gridMove 20s linear infinite;
 }
 
 @keyframes gridMove {
     0% { transform: translate(0, 0); }
-    100% { transform: translate(50px, 50px); }
+    100% { transform: translate(30px, 30px); }
 }
 
-.header-content {
-    text-align: center;
+.profile-content {
+    max-width: 500px;
     z-index: 1;
 }
 
 h1 {
-    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 900;
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem;
     color: var(--accent);
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    position: relative;
+    letter-spacing: 0.05em;
 }
 
 .glitch {
@@ -95,30 +100,72 @@ h1 {
 }
 
 .subtitle {
-    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
     color: var(--text-secondary);
     margin-bottom: 2rem;
     font-weight: 300;
 }
 
+.about-compact,
+.skills-compact {
+    margin: 1.5rem 0;
+}
+
+.about-compact p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.section-title {
+    font-size: 1rem;
+    color: var(--success);
+    margin-bottom: 0.75rem;
+    font-family: 'Courier New', monospace;
+    font-weight: 400;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-tag {
+    background: var(--bg-tertiary);
+    color: var(--accent);
+    padding: 0.4rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+.skill-tag:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(88, 166, 255, 0.3);
+    transform: translateY(-2px);
+}
+
 .social-links {
     display: flex;
-    gap: 1rem;
-    justify-content: center;
+    flex-direction: column;
+    gap: 0.75rem;
     margin-top: 2rem;
 }
 
 .social-btn {
-    background: var(--bg-secondary);
+    background: var(--bg-tertiary);
     color: var(--text-primary);
     text-decoration: none;
-    padding: 0.75rem 2rem;
+    padding: 0.75rem 1.5rem;
     border-radius: 6px;
     border: 1px solid var(--border);
     transition: all 0.3s ease;
     font-weight: 500;
     position: relative;
     overflow: hidden;
+    text-align: left;
 }
 
 .social-btn::before {
@@ -139,70 +186,45 @@ h1 {
 .social-btn:hover {
     border-color: var(--accent);
     color: var(--accent);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(88, 166, 255, 0.2);
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(88, 166, 255, 0.2);
 }
 
-.section {
-    padding: 5rem 0;
-    position: relative;
-}
-
-.section-title {
-    font-size: clamp(1.5rem, 4vw, 2rem);
-    color: var(--success);
-    margin-bottom: 2rem;
-    font-family: 'Courier New', monospace;
-    font-weight: 400;
-}
-
-.about-content {
-    background: var(--bg-secondary);
-    padding: 2rem;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    margin: 2rem 0;
-}
-
-.about-content p {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    margin-bottom: 2rem;
+.footer-compact {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
     color: var(--text-secondary);
 }
 
-.skills {
+/* Right Side - Projects */
+.projects-section {
+    background: var(--bg-primary);
+    padding: 2rem;
+    overflow-y: auto;
+    height: 100vh;
+}
+
+.projects-section > .section-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: sticky;
+    top: 0;
+    background: var(--bg-primary);
+    padding: 1rem 0;
+    z-index: 10;
+}
+
+.projects-list {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-}
-
-.skill-tag {
-    background: var(--bg-tertiary);
-    color: var(--accent);
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    border: 1px solid var(--border);
-    transition: all 0.3s ease;
-}
-
-.skill-tag:hover {
-    border-color: var(--accent);
-    box-shadow: 0 0 10px rgba(88, 166, 255, 0.3);
-    transform: translateY(-2px);
-}
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-    margin: 2rem 0;
+    flex-direction: column;
+    gap: 1.25rem;
 }
 
 .project-card {
     background: var(--bg-secondary);
-    padding: 2rem;
+    padding: 1.5rem;
     border-radius: 8px;
     border: 1px solid var(--border);
     transition: all 0.3s ease;
@@ -228,7 +250,7 @@ h1 {
 
 .project-card:hover {
     border-color: var(--accent);
-    transform: translateY(-5px);
+    transform: translateX(5px);
     box-shadow: 0 10px 30px rgba(88, 166, 255, 0.2);
 }
 
@@ -236,11 +258,11 @@ h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
 }
 
 .project-card h3 {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     color: var(--text-primary);
 }
 
@@ -249,14 +271,15 @@ h1 {
     color: var(--success);
     padding: 0.25rem 0.75rem;
     border-radius: 12px;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     border: 1px solid var(--border);
 }
 
 .project-card p {
     color: var(--text-secondary);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
     line-height: 1.6;
+    font-size: 0.95rem;
 }
 
 .project-tech {
@@ -270,39 +293,36 @@ h1 {
     color: var(--text-secondary);
     padding: 0.25rem 0.75rem;
     border-radius: 4px;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     border: 1px solid var(--border);
 }
 
-footer {
-    text-align: center;
-    padding: 3rem 0;
-    color: var(--text-secondary);
-    border-top: 1px solid var(--border);
-    margin-top: 5rem;
-}
-
-@media (max-width: 768px) {
-    .projects-grid {
+/* Mobile Responsive */
+@media (max-width: 968px) {
+    .main-grid {
         grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        height: auto;
     }
 
-    .social-links {
-        flex-direction: column;
+    .profile-section {
+        height: auto;
+        padding: 2rem 1.5rem;
     }
 
-    .social-btn {
-        width: 100%;
+    .projects-section {
+        height: auto;
+        overflow-y: visible;
+    }
+
+    body {
+        overflow: auto;
     }
 }
 
-::selection {
-    background: var(--accent);
-    color: var(--bg-primary);
-}
-
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-    width: 10px;
+    width: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -311,9 +331,14 @@ footer {
 
 ::-webkit-scrollbar-thumb {
     background: var(--bg-tertiary);
-    border-radius: 5px;
+    border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
     background: var(--accent);
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--bg-primary);
 }

@@ -7,45 +7,53 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="header-content">
+    <div class="main-grid">
+        <!-- Left Side: Profile -->
+        <aside class="profile-section">
+            <div class="profile-content">
                 <h1 class="glitch" data-text="AIMAN ROSLI">AIMAN ROSLI</h1>
                 <p class="subtitle">Full Stack Developer & IoT Enthusiast</p>
+
+                <div class="about-compact">
+                    <h2 class="section-title">&lt;about /&gt;</h2>
+                    <p>Developer passionate about bridging hardware and software. From healthcare tech to IoT devices.</p>
+                </div>
+
+                <div class="skills-compact">
+                    <h2 class="section-title">&lt;skills /&gt;</h2>
+                    <div class="skills">
+                        <span class="skill-tag">Laravel</span>
+                        <span class="skill-tag">ESP32</span>
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">IoT</span>
+                        <span class="skill-tag">MySQL</span>
+                    </div>
+                </div>
+
                 <div class="social-links">
                     <a href="https://github.com/Namia26" target="_blank" class="social-btn">
-                        <span>GitHub</span>
+                        <span>→ GitHub</span>
                     </a>
-                    <a href="mailto:your.email@example.com" class="social-btn">
-                        <span>Contact</span>
+                    <a href="mailto:aimanbinrosli@gmail.com" class="social-btn">
+                        <span>→ Contact</span>
                     </a>
                 </div>
-            </div>
-        </header>
 
-        <section id="about" class="section">
-            <h2 class="section-title">&lt;about&gt;</h2>
-            <div class="about-content">
-                <p>Hey! I'm Aiman, a developer passionate about building innovative solutions that bridge hardware and software. From healthcare applications to IoT devices, I love creating technology that makes a real impact.</p>
-                <div class="skills">
-                    <span class="skill-tag">Laravel</span>
-                    <span class="skill-tag">ESP32</span>
-                    <span class="skill-tag">PHP</span>
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">IoT</span>
-                    <span class="skill-tag">Web Development</span>
-                </div>
+                <footer class="footer-compact">
+                    <p>&copy; 2025 Aiman Rosli</p>
+                </footer>
             </div>
-            <h2 class="section-title">&lt;/about&gt;</h2>
-        </section>
+        </aside>
 
-        <section id="projects" class="section">
-            <h2 class="section-title">&lt;projects&gt;</h2>
-            <div class="projects-grid">
+        <!-- Right Side: Projects -->
+        <main class="projects-section">
+            <h2 class="section-title">&lt;projects /&gt;</h2>
+            <div class="projects-list">
                 <div class="project-card">
                     <div class="project-header">
                         <h3>Hemochex</h3>
-                        <span class="project-tag">Healthcare Tech</span>
+                        <span class="project-tag">Healthcare</span>
                     </div>
                     <p>Advanced hemoglobin detection system combining hardware and software for accurate blood analysis.</p>
                     <div class="project-tech">
@@ -64,7 +72,7 @@
                     <div class="project-tech">
                         <span>ESP32</span>
                         <span>C++</span>
-                        <span>Embedded Systems</span>
+                        <span>Embedded</span>
                     </div>
                 </div>
 
@@ -73,7 +81,7 @@
                         <h3>Laravel E-Commerce</h3>
                         <span class="project-tag">Web App</span>
                     </div>
-                    <p>Full-featured online store built with Laravel, featuring product management, cart system, and payment integration.</p>
+                    <p>Full-featured online store with product management, cart system, and payment integration.</p>
                     <div class="project-tech">
                         <span>Laravel</span>
                         <span>PHP</span>
@@ -81,12 +89,7 @@
                     </div>
                 </div>
             </div>
-            <h2 class="section-title">&lt;/projects&gt;</h2>
-        </section>
-
-        <footer>
-            <p>&copy; 2025 Aiman Rosli | Built with code and caffeine</p>
-        </footer>
+        </main>
     </div>
 </body>
 </html>
